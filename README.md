@@ -18,7 +18,7 @@ private List<Appointment> appointments = new ArrayList<>();
 
 With 3 seeded doctors, Hibernate executes **1 + 3 = 4 SQL queries** (with 1,000 doctors, it would execute **1,001 queries**).
 
-#### Postman Response (`/api/doctors/n-plus-one`)
+#### Postman Response
 
 ![Postman N+1 Response](./images/1-postman-n-plus-one.png)
 
@@ -28,7 +28,7 @@ With 3 seeded doctors, Hibernate executes **1 + 3 = 4 SQL queries** (with 1,000 
 
 ---
 
-### Solving It with `LEFT JOIN FETCH` (`GET /api/doctors/fixed-join-fetch`)
+### Solving It with `LEFT JOIN FETCH` 
 
 In `DoctorRepository.java`, `findAllWithAppointments()` eagerly loads doctors together with their appointments in a single JPQL query:
 
@@ -40,7 +40,7 @@ List<Doctor> findAllWithAppointments();
 - Hibernate generates **1 single SQL `LEFT JOIN` query** that fetches both `doctor` and `appointment` rows in one database round-trip.
 - Both endpoints return the **exact same JSON response** in Postman, while reducing database round-trips from **`1 + N`** down to **`1`**.
 
-#### Postman Response (`/api/doctors/fixed-join-fetch` — Same Output)
+#### Postman Response (Same Output)
 
 ![Postman JOIN FETCH Response](./images/3-postman-join-fetch.png)
 
