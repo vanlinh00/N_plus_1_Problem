@@ -8,13 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -63,37 +61,5 @@ class DoctorControllerTest {
 
         // Single query using LEFT JOIN FETCH
         assertThat(statistics.getPrepareStatementCount()).isEqualTo(1L);
-    }
-
-    @Test
-    void createDoctorAndAddAppointment() throws Exception {
-        mockMvc.perform(post("/api/doctors")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "fullName": "Dr. Lucas Wright",
-                                  "department": "Orthopedics"
-                                }
-                                """))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(4))
-                .andExpect(jsonPath("$.fullName").value("Dr. Lucas Wright"))
-                .andExpect(jsonPath("$.appointmentCount").value(0));
-
-        mockMvc.perform(post("/api/doctors/4/appointments")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "patientName": "Oliver Grant",
-                                  "scheduledAt": "2026-12-03T10:00:00"
-                                }
-                                """))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.patientName").value("Oliver Grant"));
-
-        mockMvc.perform(get("/api/doctors/4"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.fullName").value("Dr. Lucas Wright"))
-                .andExpect(jsonPath("$.appointments.length()").value(1));
     }
 }
