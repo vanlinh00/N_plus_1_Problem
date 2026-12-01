@@ -27,6 +27,7 @@
               "pm.test(\"Shows N+1 SQL query explosion (1 + N queries)\", function () {",
               "    const body = pm.response.json();",
               "    pm.expect(body.sqlQueryCount).to.eql(body.doctorCount + 1);",
+              "    pm.expect(body.executedSqlQueries).to.have.lengthOf(body.doctorCount + 1);",
               "    pm.expect(body.doctors).to.be.an(\"array\").that.is.not.empty;",
               "});"
             ],
@@ -72,6 +73,7 @@
               "pm.test(\"Executes only 1 SQL query using LEFT JOIN FETCH\", function () {",
               "    const body = pm.response.json();",
               "    pm.expect(body.sqlQueryCount).to.eql(1);",
+              "    pm.expect(body.executedSqlQueries).to.have.lengthOf(1);",
               "    pm.expect(body.doctors).to.be.an(\"array\").that.is.not.empty;",
               "});"
             ],
