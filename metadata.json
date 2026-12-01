@@ -1,0 +1,6 @@
+{
+  "name": "Hospital Backend API",
+  "description": "100% Java Spring Boot backend with JPA entities, repositories, REST controller, and N+1 vs LEFT JOIN FETCH query handling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
