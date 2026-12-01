@@ -12,7 +12,6 @@ In `Doctor.java`, the `appointments` collection is configured with lazy loading:
 private List<Appointment> appointments = new ArrayList<>();
 ```
 
-When `DoctorController.getDoctorsWithNPlusOne()` calls `doctorRepository.findAll()` and then reads `doctor.getAppointments()` for each doctor:
 
 1. **1 query** fetches all `N` doctors (`SELECT ... FROM doctor`).
 2. **N additional queries** are triggered by Hibernate—one per doctor—when `doctor.getAppointments()` is accessed (`SELECT ... FROM appointment WHERE doctor_id = ?`).
