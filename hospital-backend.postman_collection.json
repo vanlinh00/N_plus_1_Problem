@@ -28,6 +28,11 @@
               "    const body = pm.response.json();",
               "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(body[0]).to.have.all.keys(\"id\", \"fullName\", \"department\", \"appointmentCount\");",
+              "});",
+              "",
+              "pm.test(\"Triggers N+1 SQL queries (> 1)\", function () {",
+              "    const count = Number(pm.response.headers.get(\"X-SQL-Query-Count\"));",
+              "    pm.expect(count).to.be.above(1);",
               "});"
             ],
             "type": "text/javascript"
@@ -73,6 +78,11 @@
               "    const body = pm.response.json();",
               "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(body[0]).to.have.all.keys(\"id\", \"fullName\", \"department\", \"appointmentCount\");",
+              "});",
+              "",
+              "pm.test(\"Executes 1 SQL query with LEFT JOIN FETCH\", function () {",
+              "    const count = Number(pm.response.headers.get(\"X-SQL-Query-Count\"));",
+              "    pm.expect(count).to.eql(1);",
               "});"
             ],
             "type": "text/javascript"
