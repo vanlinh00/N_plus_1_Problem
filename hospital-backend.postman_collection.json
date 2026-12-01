@@ -24,15 +24,10 @@
               "    pm.response.to.have.status(200);",
               "});",
               "",
-              "pm.test(\"Response is a non-empty array of doctor summaries\", function () {",
+              "pm.test(\"Shows N+1 SQL query explosion (1 + N queries)\", function () {",
               "    const body = pm.response.json();",
-              "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
-              "    pm.expect(body[0]).to.have.all.keys(\"id\", \"fullName\", \"department\", \"appointmentCount\");",
-              "});",
-              "",
-              "pm.test(\"Triggers N+1 SQL queries (> 1)\", function () {",
-              "    const count = Number(pm.response.headers.get(\"X-SQL-Query-Count\"));",
-              "    pm.expect(count).to.be.above(1);",
+              "    pm.expect(body.sqlQueryCount).to.eql(body.doctorCount + 1);",
+              "    pm.expect(body.doctors).to.be.an(\"array\").that.is.not.empty;",
               "});"
             ],
             "type": "text/javascript"
@@ -59,7 +54,7 @@
             "n-plus-one"
           ]
         },
-        "description": "Fetches all doctors via JpaRepository.findAll() and accesses lazy appointments, triggering 1 + N SQL queries."
+        "description": "Fetches all doctors via JpaRepository.findAll() and accesses lazy appointments, triggering 1 + N SQL queries (201 queries for 200 doctors)."
       },
       "response": []
     },
@@ -74,15 +69,10 @@
               "    pm.response.to.have.status(200);",
               "});",
               "",
-              "pm.test(\"Response is a non-empty array of doctor summaries\", function () {",
+              "pm.test(\"Executes only 1 SQL query using LEFT JOIN FETCH\", function () {",
               "    const body = pm.response.json();",
-              "    pm.expect(body).to.be.an(\"array\").that.is.not.empty;",
-              "    pm.expect(body[0]).to.have.all.keys(\"id\", \"fullName\", \"department\", \"appointmentCount\");",
-              "});",
-              "",
-              "pm.test(\"Executes 1 SQL query with LEFT JOIN FETCH\", function () {",
-              "    const count = Number(pm.response.headers.get(\"X-SQL-Query-Count\"));",
-              "    pm.expect(count).to.eql(1);",
+              "    pm.expect(body.sqlQueryCount).to.eql(1);",
+              "    pm.expect(body.doctors).to.be.an(\"array\").that.is.not.empty;",
               "});"
             ],
             "type": "text/javascript"
